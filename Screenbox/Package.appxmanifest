@@ -51,10 +51,6 @@
         <uap:SplashScreen Image="Assets\SplashScreen.png" uap5:Optional="true" />
       </uap:VisualElements>
       <Extensions>
-        <!-- 随机视频播放器：命令行传目录/文件 -->
-        <uap5:Extension Category="windows.commandLine">
-          <uap5:CommandLine Arguments="*" />
-        </uap5:Extension>
         <uap:Extension Category="windows.fileTypeAssociation">
           <uap:FileTypeAssociation Name="3gpp">
             <uap:DisplayName>ms-resource:ManifestResources/FileDisplayName3GPP</uap:DisplayName>
