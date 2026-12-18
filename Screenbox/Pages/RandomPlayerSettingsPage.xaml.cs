@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,13 +20,13 @@ public sealed partial class RandomPlayerSettingsPage : Page
     {
         InitializeComponent();
         DataContext = Ioc.Default.GetRequiredService<RandomPlayerSettingsViewModel>();
-        ViewModel.RequestPickFolder = PickFolderAsync;
+        ViewModel.RequestPickFolder += PickFolderAsync;
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         base.OnNavigatedFrom(e);
-        ViewModel.RequestPickFolder = null;
+        ViewModel.RequestPickFolder -= PickFolderAsync;
     }
 
     private async Task<string?> PickFolderAsync()

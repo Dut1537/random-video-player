@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.DependencyInjection;
 using CommunityToolkit.Mvvm.Messaging;
@@ -81,16 +82,16 @@ public sealed partial class MainPage
     {
         try
         {
-            var appInstance = Windows.ApplicationModel.AppInstance.GetCurrent();
-            var eventArgs = appInstance.GetActivatedEventArgs();
-            if (eventArgs is Windows.ApplicationModel.Activation.ICommandLineActivatedEventArgs cmd)
+            // 桌面应用（WinUI 3）通过传统入口获取命令行；第一个元素是 exe 自身，需跳过。
+            string[] all = Environment.GetCommandLineArgs();
+            if (all.Length > 1)
             {
-                return new List<string> { cmd.Arguments };
+                return all.Skip(1).ToArray();
             }
         }
         catch
         {
-            // 未声明命令行激活扩展时抛异常，属正常情况。
+            // 环境不支持命令行时回退为空，走"自动播放上次目录/弹选择框"流程。
         }
 
         return Array.Empty<string>();
