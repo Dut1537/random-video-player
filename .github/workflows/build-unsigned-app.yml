@@ -38,11 +38,34 @@ jobs:
         with:
           msbuild-architecture: x64
 
+      - name: Setup Windows App Developer CLI
+        uses: microsoft/setup-WinAppCli@v0.3
+
+      # 随机视频播放器：改用 Sideload 身份（非 OID 豁免），并生成自签证书对包签名，
+      # 否则未签名的 .msixbundle 无法侧载安装（0x800B0100）。
       - name: Update package manifest
-        run: ./scripts/Update-AppxManifest.ps1 -Identity SideloadUnsigned
+        run: ./scripts/Update-AppxManifest.ps1 -Identity Sideload
 
       - name: Update project version
         run: ./scripts/Update-ProjectVersion.ps1
+
+      - name: Create self-signed certificate
+        id: certificate
+        env:
+          WINAPP_CLI_TELEMETRY_OPTOUT: '1'
+        run: |
+          $certPassword = [Convert]::ToBase64String([System.Security.Cryptography.RandomNumberGenerator]::GetBytes(32)).TrimEnd('=')
+          Write-Output "::add-mask::$certPassword"
+          winapp cert generate `
+            --manifest "$env:APP_PROJ_PATH/Package.appxmanifest" `
+            --password "$certPassword" `
+            --output "$env:APP_PROJ_PATH/Screenbox_TemporaryKey.pfx" `
+            --export-cer `
+            --install
+          $cert = Get-PfxCertificate `
+            -FilePath "$env:APP_PROJ_PATH/Screenbox_TemporaryKey.pfx" `
+            -Password (ConvertTo-SecureString -String $certPassword -AsPlainText -Force)
+          "thumbprint=$($cert.Thumbprint)" >> $env:GITHUB_OUTPUT
 
       - name: Cache NuGet packages
         uses: actions/cache@v6
@@ -61,10 +84,19 @@ jobs:
             -p:ContinuousIntegrationBuild=true `
             -p:Configuration=Release `
             -p:Platform=x64 `
-            -p:UapAppxPackageBuildMode=SideloadOnly
+            -p:UapAppxPackageBuildMode=SideloadOnly `
+            -p:AppxPackageSigningEnabled=True `
+            -p:PackageCertificateThumbprint=${{ steps.certificate.outputs.thumbprint }}
 
       - name: Upload app package artifact
         uses: actions/upload-artifact@v7
         with:
           path: ${{ env.APP_PROJ_PATH }}/AppPackages/*_Test/*.msixbundle
+          archive: false
+
+      - name: Upload signing certificate (install this first)
+        uses: actions/upload-artifact@v7
+        with:
+          name: install-certificate
+          path: ${{ env.APP_PROJ_PATH }}/AppPackages/*_Test/*.cer
           archive: false
