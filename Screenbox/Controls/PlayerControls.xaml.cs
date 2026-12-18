@@ -1,6 +1,8 @@
 using System.Linq;
 using CommunityToolkit.Mvvm.DependencyInjection;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.UI.Xaml.Controls;
+using Screenbox.Core.RandomPlayer;
 using Screenbox.Core.ViewModels;
 using Screenbox.Helpers;
 using Screenbox.UI;
@@ -60,6 +62,26 @@ public sealed partial class PlayerControls : UserControl
     {
         _castFlyout ??= CastControl.GetFlyout();
         _castFlyout.ShowAt(MoreButton, new FlyoutShowOptions { Placement = GlobalizationHelper.MirrorWhenRightToLeft(FlyoutPlacementMode.TopEdgeAlignedRight) });
+    }
+
+    // ---- 随机视频播放器右键菜单 ----
+
+    private void RandomPickFolder_Click(object sender, RoutedEventArgs e)
+    {
+        WeakReferenceMessenger.Default.Send(new PickRandomFolderMessage());
+    }
+
+    private void RandomSettings_Click(object sender, RoutedEventArgs e)
+    {
+        WeakReferenceMessenger.Default.Send(new OpenRandomPlayerSettingsMessage());
+    }
+
+    private void RandomMode_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Windows.UI.Xaml.Controls.MenuFlyoutItem item ||
+            item.Tag is not string tag || !int.TryParse(tag, out int value)) return;
+        if (value < 0 || value > 4) return;
+        WeakReferenceMessenger.Default.Send(new ChangePlayModeMessage((RandomPlayMode)value));
     }
 
     [DynamicWindowsRuntimeCast(typeof(Flyout))]

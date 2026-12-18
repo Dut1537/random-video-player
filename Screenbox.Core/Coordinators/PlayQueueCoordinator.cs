@@ -17,6 +17,7 @@ using Screenbox.Core.MediaSources;
 using Screenbox.Core.Messages;
 using Screenbox.Core.Models;
 using Screenbox.Core.Playback;
+using Screenbox.Core.RandomPlayer;
 using Screenbox.Core.Services;
 using Screenbox.Core.ViewModels;
 using Windows.Media;
@@ -47,7 +48,8 @@ public sealed partial class PlayQueueCoordinator : ObservableRecipient, IPlayQue
     IRecipient<QueueRequestMessage>,
     IRecipient<QueuePlaybackStateRequestMessage>,
     IRecipient<PropertyChangedMessage<IMediaPlayer?>>,
-    IRecipient<UpdateMediaOptionsMessage>
+    IRecipient<UpdateMediaOptionsMessage>,
+    IRecipient<SetRandomPlayEngineModeMessage>
 {
     private IMediaPlayer? MediaPlayer => _playerContext.MediaPlayer;
 
@@ -73,6 +75,10 @@ public sealed partial class PlayQueueCoordinator : ObservableRecipient, IPlayQue
     private bool _deferCollectionChanged;
 
     private CancellationTokenSource? _currentItemCts;
+
+    // 随机循环模式：每轮播完（回到队首前）重新洗牌。
+    private bool _randomShuffleLoop;
+
     private Guid _lastBroadcastSessionId;
     private string? _lastBroadcastEntryId;
     private RecentItemKind? _lastBroadcastOriginKind;
@@ -131,6 +137,7 @@ public sealed partial class PlayQueueCoordinator : ObservableRecipient, IPlayQue
         Messenger.Register<QueuePlaybackStateRequestMessage>(this);
         Messenger.Register<PropertyChangedMessage<IMediaPlayer?>>(this);
         Messenger.Register<UpdateMediaOptionsMessage>(this);
+        Messenger.Register<SetRandomPlayEngineModeMessage>(this);
     }
 
     #region Message Handlers
@@ -210,6 +217,21 @@ public sealed partial class PlayQueueCoordinator : ObservableRecipient, IPlayQue
         // If any slot for this media is pre-buffered but not currently playing,
         // evict it so it will be freshly created with new options when played.
         _bufferManager.CleanPlaybackItems(media, exclude: _context.CurrentItem);
+    }
+
+    /// <summary>
+    /// 随机播放模块：应用五种循环方式到引擎。
+    /// 通过写入 context 属性触发已有的 OnContextPropertyChanged 处理链，
+    /// 复用 shuffle / repeat 的既有逻辑，避免重复实现。
+    /// </summary>
+    public void Receive(SetRandomPlayEngineModeMessage message)
+    {
+        _dispatcherQueue.TryExecuteOrEnqueue(() =>
+        {
+            _randomShuffleLoop = message.Shuffle && message.Repeat == MediaPlaybackAutoRepeatMode.List;
+            _context.RepeatMode = message.Repeat;
+            _context.ShuffleMode = message.Shuffle;
+        });
     }
 
     /// <summary>Returns a snapshot copy of the current queue to the requester.</summary>
@@ -935,6 +957,17 @@ public sealed partial class PlayQueueCoordinator : ObservableRecipient, IPlayQue
         {
             try
             {
+                // 随机循环：一轮结束（当前项已是最后一项）时重新洗牌，从新的队首继续。
+                if (_randomShuffleLoop &&
+                    _context.RepeatMode == MediaPlaybackAutoRepeatMode.List &&
+                    _context.CurrentIndex >= _queueSession.Items.Count - 1)
+                {
+                    QueueSession reshuffled = _queueService.Shuffle(_queueSession);
+                    reshuffled.CurrentIndex = 0;
+                    ApplyQueueSnapshot(reshuffled, shouldPlay: true);
+                    return;
+                }
+
                 var result = _playbackControlService.HandleMediaEnded(_queueSession, _context.RepeatMode);
                 if (result is not null)
                 {

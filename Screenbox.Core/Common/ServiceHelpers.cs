@@ -4,6 +4,7 @@ using Screenbox.Core.Coordinators;
 using Screenbox.Core.Factories;
 using Screenbox.Core.MediaSources;
 using Screenbox.Core.Playback;
+using Screenbox.Core.RandomPlayer;
 using Screenbox.Core.Services;
 using Screenbox.Core.ViewModels;
 
@@ -29,6 +30,7 @@ public static class ServiceHelpers
         services.AddTransient<MainPageViewModel>();
         services.AddTransient<PlayQueuePageViewModel>();
         services.AddTransient<SettingsPageViewModel>();
+        services.AddTransient<RandomPlayerSettingsViewModel>();
         services.AddTransient<PlayQueuePanelViewModel>();
         services.AddTransient<AlbumDetailsPageViewModel>();
         services.AddTransient<ArtistDetailsPageViewModel>();
@@ -93,5 +95,11 @@ public static class ServiceHelpers
         services.AddSingleton<IPlaybackMetadataService, VlcMetadataService>();
         services.AddSingleton<IMediaThumbnailService, MediaThumbnailService>();
         services.AddSingleton<ISubtitleService, SubtitleService>();
+
+        // 随机视频播放器模块
+        services.AddSingleton<IRandomPlayerSettingsService, RandomPlayerSettingsService>();
+        services.AddSingleton<IVideoDirectoryScanner, VideoDirectoryScanner>();
+        services.AddSingleton<RandomPlaybackService>();
+        services.AddSingleton<IRandomPlayerStartupService, RandomPlayerStartupService>();
     }
 }

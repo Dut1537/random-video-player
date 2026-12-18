@@ -1,0 +1,88 @@
+<Page
+    x:Class="Screenbox.Pages.RandomPlayerSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctc="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:models="using:Screenbox.Core.RandomPlayer"
+    d:DesignHeight="900"
+    d:DesignWidth="848"
+    mc:Ignorable="d">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="24,16,24,40" MaxWidth="760" HorizontalAlignment="Left">
+
+            <TextBlock Text="随机播放" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,20" />
+
+            <!-- 随机播放 -->
+            <TextBlock Text="随机播放" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" Foreground="{ThemeResource SystemAccentColor}" />
+            <ctc:SettingsCard Header="视频目录" Description="启动时扫描该目录下的视频文件">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{x:Bind ViewModel.VideoDirectory, Mode=OneWay}" MaxWidth="260" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Button Content="浏览…" Command="{x:Bind ViewModel.BrowseFolderCommand}" />
+                </StackPanel>
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="包含子文件夹" Description="递归扫描子目录中的视频">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.IncludeSubfolders, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="循环方式" Description="播放列表的循环与随机规则">
+                <ComboBox ItemsSource="{x:Bind ViewModel.PlayModeOptions}"
+                          SelectedItem="{x:Bind ViewModel.SelectedPlayMode, Mode=TwoWay}"
+                          DisplayMemberPath="DisplayName" MinWidth="140" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="启动时自动播放上次目录" Description="下次打开直接随机播放上次的视频目录">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.AutoPlayLastDirectory, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+
+            <!-- 播放 -->
+            <TextBlock Text="播放" FontSize="16" FontWeight="SemiBold" Margin="0,24,0,8" Foreground="{ThemeResource SystemAccentColor}" />
+            <ctc:SettingsCard Header="音量" Description="0 – 100">
+                <Slider Minimum="0" Maximum="100" Value="{x:Bind ViewModel.Volume, Mode=TwoWay}" Width="200" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="倍速" Description="0.5x – 2.0x">
+                <Slider Minimum="0.5" Maximum="2.0" StepFrequency="0.1" Value="{x:Bind ViewModel.PlaybackRate, Mode=TwoWay}" Width="200" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="静音">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.IsMuted, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+
+            <!-- 鼠标与浮层 -->
+            <TextBlock Text="鼠标与浮层" FontSize="16" FontWeight="SemiBold" Margin="0,24,0,8" Foreground="{ThemeResource SystemAccentColor}" />
+            <ctc:SettingsCard Header="单击左键暂停/继续">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.SingleClickToPause, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="双击左键全屏">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.DoubleClickToFullscreen, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="静止后自动隐藏光标与控制栏">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.AutoHideControls, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="隐藏延迟（秒）" Description="1 – 30 秒">
+                <Slider Minimum="1" Maximum="30" Value="{x:Bind ViewModel.HideDelaySeconds, Mode=TwoWay}" Width="200" />
+            </ctc:SettingsCard>
+
+            <!-- 窗口与解码 -->
+            <TextBlock Text="窗口与解码" FontSize="16" FontWeight="SemiBold" Margin="0,24,0,8" Foreground="{ThemeResource SystemAccentColor}" />
+            <ctc:SettingsCard Header="窗口置顶">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.AlwaysOnTop, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="记住窗口位置与大小">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.RememberWindowBounds, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="硬件解码（D3D11VA）" Description="显卡不支持时自动回退到软件解码">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.HardwareDecoding, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+            <ctc:SettingsCard Header="优先独立显卡" Description="尽力指定独显渲染；系统不支持时不保证生效">
+                <ToggleSwitch IsOn="{x:Bind ViewModel.PreferDiscreteGpu, Mode=TwoWay}" />
+            </ctc:SettingsCard>
+
+            <!-- 操作 -->
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,24,0,0">
+                <Button Content="应用" Command="{x:Bind ViewModel.ApplyCommand}" />
+                <Button Content="取消" Command="{x:Bind ViewModel.CancelCommand}" />
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

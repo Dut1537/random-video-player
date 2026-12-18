@@ -65,6 +65,20 @@
                     <behaviors:AddToPlaylistFlyoutBehavior DataContext="{x:Bind ViewModel.PlayQueue.CurrentItem, Mode=OneWay}" TargetSubItem="{x:Bind AddToPlaylistSubMenu}" />
                 </interactivity:Interaction.Behaviors>
 
+                <!-- 随机视频播放器 -->
+                <MenuFlyoutSubItem Text="随机播放">
+                    <MenuFlyoutItem Text="选择视频文件夹…" Click="RandomPickFolder_Click" />
+                    <MenuFlyoutSeparator />
+                    <muxc:RadioMenuFlyoutItem Text="顺序播放" GroupName="RandomPlayMode" Click="RandomMode_Click" Tag="0" />
+                    <muxc:RadioMenuFlyoutItem Text="列表循环" GroupName="RandomPlayMode" Click="RandomMode_Click" Tag="1" />
+                    <muxc:RadioMenuFlyoutItem Text="单曲循环" GroupName="RandomPlayMode" Click="RandomMode_Click" Tag="2" />
+                    <muxc:RadioMenuFlyoutItem Text="随机播放" GroupName="RandomPlayMode" Click="RandomMode_Click" Tag="3" />
+                    <muxc:RadioMenuFlyoutItem Text="随机循环" GroupName="RandomPlayMode" Click="RandomMode_Click" Tag="4" />
+                    <MenuFlyoutSeparator />
+                    <MenuFlyoutItem Text="设置…" Click="RandomSettings_Click" />
+                </MenuFlyoutSubItem>
+                <MenuFlyoutSeparator />
+
                 <MenuFlyoutItem
                     AccessKey="{x:Bind strings:KeyboardResources.MenuItemFileKey}"
                     Command="{x:Bind Common.OpenFilesCommand}"

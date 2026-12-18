@@ -179,6 +179,7 @@ sealed partial class App : Application
             new KeyValuePair<Type, Type>(typeof(NetworkPageViewModel), typeof(NetworkPage)),
             new KeyValuePair<Type, Type>(typeof(PlayQueuePageViewModel), typeof(PlayQueuePage)),
             new KeyValuePair<Type, Type>(typeof(SettingsPageViewModel), typeof(SettingsPage)),
+            new KeyValuePair<Type, Type>(typeof(RandomPlayerSettingsViewModel), typeof(RandomPlayerSettingsPage)),
             new KeyValuePair<Type, Type>(typeof(AlbumDetailsPageViewModel), typeof(AlbumDetailsPage)),
             new KeyValuePair<Type, Type>(typeof(ArtistDetailsPageViewModel), typeof(ArtistDetailsPage)),
             new KeyValuePair<Type, Type>(typeof(SearchResultPageViewModel), typeof(SearchResultPage)),

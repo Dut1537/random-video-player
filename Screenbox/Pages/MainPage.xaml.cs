@@ -29,7 +29,7 @@ using NavigationViewItemInvokedEventArgs = Microsoft.UI.Xaml.Controls.Navigation
 
 namespace Screenbox.Pages;
 
-public sealed partial class MainPage : Page, IContentFrame
+public sealed partial class MainPage : Page, IContentFrame, Screenbox.Core.RandomPlayer.IRandomPlayerUiHost
 {
     public Type ContentSourcePageType => ContentFrame.SourcePageType;
 
@@ -55,7 +55,8 @@ public sealed partial class MainPage : Page, IContentFrame
             { "queue", typeof(PlayQueuePage) },
             { "network", typeof(NetworkPage) },
             { "playlists", typeof(PlaylistsPage) },
-            { "settings", typeof(SettingsPage) }
+            { "settings", typeof(SettingsPage) },
+            { "randomplayer-settings", typeof(RandomPlayerSettingsPage) }
         };
 
         _logger = DefaultLogging.CreateLogger<MainPage>();
@@ -84,6 +85,13 @@ public sealed partial class MainPage : Page, IContentFrame
             ViewModel.HandleGamepadKey(e.Key);
         }
 
+        // 随机视频播放器：F8 切换播放列表。
+        if (e.Key == Windows.System.VirtualKey.F8 && !e.Handled)
+        {
+            e.Handled = true;
+            RandomPlayer_HandleF8();
+        }
+
         base.OnKeyDown(e);
     }
 
@@ -104,6 +112,9 @@ public sealed partial class MainPage : Page, IContentFrame
         SystemNavigationManager.GetForCurrentView().BackRequested += System_BackRequested;
         Window.Current.CoreWindow.PointerPressed += CoreWindow_PointerPressed;
         Window.Current.SizeChanged += Window_SizeChanged;
+
+        // 随机视频播放器：初始化 UI 桥接、快捷键与启动引导。
+        RandomPlayer_Initialize();
 
         var bounds = Window.Current.Bounds;
         LayoutDiagnostics.UpdateWindowSize(bounds.Width, bounds.Height);
