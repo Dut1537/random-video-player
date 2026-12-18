@@ -38,7 +38,6 @@ public sealed class VideoDirectoryScanner : IVideoDirectoryScanner
             {
                 FolderDepth = includeSubfolders ? FolderDepth.Deep : FolderDepth.Shallow,
                 // 隐藏文件与系统文件不进入结果，符合需求。
-                FileIndexFilter = null,
                 ApplicationSearchFilter = "System.FileAttributes:-(System.FileAttributes.Folder | System.FileAttributes.Hidden | System.FileAttributes.System)"
             };
 
@@ -95,8 +94,8 @@ public sealed class VideoDirectoryScanner : IVideoDirectoryScanner
     {
         try
         {
-            FileAttributes attributes = item.Attributes;
-            return (attributes & (FileAttributes.Hidden | FileAttributes.System)) != 0;
+            Windows.Storage.FileAttributes attributes = item.Attributes;
+            return (attributes & (Windows.Storage.FileAttributes.Hidden | Windows.Storage.FileAttributes.System)) != 0;
         }
         catch
         {

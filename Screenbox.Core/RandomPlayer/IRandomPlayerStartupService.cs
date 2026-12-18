@@ -16,6 +16,11 @@ public interface IRandomPlayerStartupService
     /// <param name="commandLineArgs">命令行参数（目录路径 / 视频文件路径 / 网络 URL）。</param>
     /// <returns>引导结果，供 UI 决定是否弹框或提示。</returns>
     Task<RandomStartupResult> BootstrapAsync(IReadOnlyList<string> commandLineArgs);
+
+    /// <summary>
+    /// 弹出文件夹选择框，记住所选目录并随机播放（用户主动选择 / Ctrl+O 重选时使用）。
+    /// </summary>
+    Task<RandomStartupResult> PickAndPlayFolderAsync();
 }
 
 /// <summary>启动引导结果。</summary>
