@@ -88,15 +88,18 @@ jobs:
             -p:AppxPackageSigningEnabled=True `
             -p:PackageCertificateThumbprint=${{ steps.certificate.outputs.thumbprint }}
 
-      - name: Upload app package artifact
+      - name: Upload signed app package artifact
         uses: actions/upload-artifact@v7
         with:
+          name: signed-app-package
           path: ${{ env.APP_PROJ_PATH }}/AppPackages/*_Test/*.msixbundle
-          archive: false
+          archive: true
 
       - name: Upload signing certificate (install this first)
         uses: actions/upload-artifact@v7
         with:
           name: install-certificate
-          path: ${{ env.APP_PROJ_PATH }}/AppPackages/*_Test/*.cer
-          archive: false
+          path: |
+            ${{ env.APP_PROJ_PATH }}/*.cer
+            ${{ env.APP_PROJ_PATH }}/AppPackages/*_Test/*.cer
+          archive: true
