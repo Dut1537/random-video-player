@@ -94,8 +94,12 @@ public sealed class VideoDirectoryScanner : IVideoDirectoryScanner
     {
         try
         {
-            Windows.Storage.FileAttributes attributes = item.Attributes;
-            return (attributes & (Windows.Storage.FileAttributes.Hidden | Windows.Storage.FileAttributes.System)) != 0;
+            // 用数值位掩码判断，避开不同 SDK 投影下 FileAttributes 枚举成员名差异。
+            // Hidden = 0x2, System = 0x4（与 Win32 FILE_ATTRIBUTE_* 一致）。
+            int attributes = (int)item.Attributes;
+            const int Hidden = 0x2;
+            const int SystemFlag = 0x4;
+            return (attributes & (Hidden | SystemFlag)) != 0;
         }
         catch
         {
