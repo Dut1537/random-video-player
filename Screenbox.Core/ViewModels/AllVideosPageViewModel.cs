@@ -1,0 +1,78 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using CommunityToolkit.Mvvm.Messaging.Messages;
+using CommunityToolkit.WinUI;
+using Screenbox.Core.Contexts;
+using Screenbox.Core.Helpers;
+using Screenbox.Core.Models;
+using Windows.System;
+
+namespace Screenbox.Core.ViewModels;
+
+public sealed partial class AllVideosPageViewModel : ObservableRecipient,
+    IRecipient<PropertyChangedMessage<VideosLibrary>>
+{
+    [ObservableProperty] public partial bool IsLoading { get; set; }
+
+    [ObservableProperty]
+    public partial MediaViewModel? ContextMedia { get; set; }
+
+    private readonly BulkObservableCollection<MediaViewModel> _videos = new();
+
+    public ObservableCollection<MediaViewModel> Videos => _videos;
+
+    private readonly LibraryContext _libraryContext;
+    private readonly DispatcherQueue _dispatcherQueue;
+    private readonly DispatcherQueueTimer _timer;
+
+    public AllVideosPageViewModel(LibraryContext libraryContext)
+    {
+        _libraryContext = libraryContext;
+        _dispatcherQueue = DispatcherQueue.GetForCurrentThread();
+        _timer = _dispatcherQueue.CreateTimer();
+
+        Messenger.Register<PropertyChangedMessage<VideosLibrary>>(this);
+    }
+
+    public void Receive(PropertyChangedMessage<VideosLibrary> message)
+    {
+        _dispatcherQueue.TryEnqueue(UpdateVideos);
+    }
+
+    public void UpdateVideos()
+    {
+        IsLoading = _libraryContext.IsLoadingVideos;
+        IReadOnlyList<MediaViewModel> videos = _libraryContext.Videos.Videos;
+        if (videos.Count < 5000)
+        {
+            // Only sync when the number of items is low enough
+            // Sync on too many items can cause UI hang
+            _videos.SyncItems(videos);
+        }
+        else
+        {
+            _videos.ReplaceAll(videos);
+        }
+
+        // Progressively update when it's still loading
+        if (IsLoading)
+        {
+            _timer.Debounce(UpdateVideos, TimeSpan.FromSeconds(5));
+        }
+        else
+        {
+            _timer.Stop();
+        }
+    }
+
+    [RelayCommand]
+    private void Play(MediaViewModel media)
+    {
+        if (Videos.Count == 0) return;
+        Messenger.SendQueueAndPlay(media, Videos, true, QueueOrigin.ForLibraryQueue(media));
+    }
+}

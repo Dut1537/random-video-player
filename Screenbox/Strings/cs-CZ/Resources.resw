@@ -1,0 +1,1204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" id="root">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string"/>
+              <xsd:attribute name="name" type="xsd:string"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="FrameSavedNotificationTitle" xml:space="preserve">
+    <value>Snímek uložen</value>
+  </data>
+  <data name="CompactOverlayToggle_Variant0" xml:space="preserve">
+    <value>Obraz v obraze</value>
+  </data>
+  <data name="SaveCurrentFrame" xml:space="preserve">
+    <value>Uložit aktuální snímek</value>
+  </data>
+  <data name="Loop" xml:space="preserve">
+    <value>Smyčka</value>
+  </data>
+  <data name="PlaybackSpeed" xml:space="preserve">
+    <value>Rychlost přehrávání</value>
+  </data>
+  <data name="VolumeChangeStatusMessage" xml:space="preserve">
+    <value>Hlasitost {0:F0}%</value>
+    <comment>#Format[Double volume]</comment>
+  </data>
+  <data name="FailedToSaveFrameNotificationTitle" xml:space="preserve">
+    <value>Uložení snímku se nezdařilo</value>
+  </data>
+  <data name="TimeElapsed" xml:space="preserve">
+    <value>Uplynulý čas</value>
+  </data>
+  <data name="TimeRemaining" xml:space="preserve">
+    <value>Zbývající čas</value>
+  </data>
+  <data name="TimeLength" xml:space="preserve">
+    <value>Celková délka</value>
+  </data>
+  <data name="ChapterPluralized_One" xml:space="preserve">
+    <value>Kapitola</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="ChapterPluralized_Other" xml:space="preserve">
+    <value>Kapitoly</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="ChapterName" xml:space="preserve">
+    <value>Kapitola {0}</value>
+    <comment>#Format[Int32 chapter]</comment>
+  </data>
+  <data name="FailedToLoadSubtitleNotificationTitle" xml:space="preserve">
+    <value>Načtení titulků se nezdařilo</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="MuteToggle_Variant0" xml:space="preserve">
+    <value>Ztlumit</value>
+  </data>
+  <data name="MuteToggle_Variant1" xml:space="preserve">
+    <value>Zrušit ztlumení</value>
+  </data>
+  <data name="FullscreenToggle_Variant0" xml:space="preserve">
+    <value>Na celou obrazovku</value>
+  </data>
+  <data name="AudioAndCaption" xml:space="preserve">
+    <value>Zvuk &amp; titulky</value>
+  </data>
+  <data name="FullscreenToggle_Variant1" xml:space="preserve">
+    <value>Ukončit režim celé obrazovky</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Hlasitost</value>
+  </data>
+  <data name="VolumeSliderTooltip" xml:space="preserve">
+    <value>Upravit hlasitost</value>
+  </data>
+  <data name="Seek" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="CompactOverlayToggle_Variant1" xml:space="preserve">
+    <value>Ukončit režim „obraz v obraze“</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Další</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Předchozí</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Přehrát</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pozastavit</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>Více</value>
+  </data>
+  <data name="PlayQueue" xml:space="preserve">
+    <value>Fronta přehrávání</value>
+  </data>
+  <data name="RepeatMode_Variant0" xml:space="preserve">
+    <value>Opakovat: Vypnuto</value>
+  </data>
+  <data name="RepeatMode_Variant2" xml:space="preserve">
+    <value>Opakovat: Vše</value>
+  </data>
+  <data name="RepeatMode_Variant1" xml:space="preserve">
+    <value>Opakovat: Jeden</value>
+  </data>
+  <data name="ItemsSelected_One" xml:space="preserve">
+    <value>{0} položka vybrána</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="ItemsSelected_Other" xml:space="preserve">
+    <value>Vybráno {0} položek</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="AddToQueue" xml:space="preserve">
+    <value>Přidat do fronty</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>Vybrat</value>
+  </data>
+  <data name="SelectAll" xml:space="preserve">
+    <value>Vybrat vše</value>
+  </data>
+  <data name="SelectAllToolTip" xml:space="preserve">
+    <value>Vybrat všechny položky v tomto zobrazení</value>
+  </data>
+  <data name="SelectNone" xml:space="preserve">
+    <value>Nevybrat nic</value>
+  </data>
+  <data name="SelectNoneToolTip" xml:space="preserve">
+    <value>Vymazat výběr</value>
+  </data>
+  <data name="ClearSelection" xml:space="preserve">
+    <value>Zrušit výběr</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Odebrat</value>
+  </data>
+  <data name="PlayNext" xml:space="preserve">
+    <value>Přehrát jako další</value>
+  </data>
+  <data name="MoveUp" xml:space="preserve">
+    <value>Posunout nahoru</value>
+  </data>
+  <data name="MoveDown" xml:space="preserve">
+    <value>Posunout dolů</value>
+  </data>
+  <data name="IsPlaying" xml:space="preserve">
+    <value>Právě hraje</value>
+    <comment>Tool tip on which item is currently playing</comment>
+  </data>
+  <data name="Videos" xml:space="preserve">
+    <value>Videa</value>
+  </data>
+  <data name="EmptyFolder" xml:space="preserve">
+    <value>Tato složka je prázdná</value>
+  </data>
+  <data name="ItemsCount_One" xml:space="preserve">
+    <value>{0} položka</value>
+    <comment>#Format[Plural]</comment>
+  </data>
+  <data name="ItemsCount_Other" xml:space="preserve">
+    <value>{0} položky</value>
+    <comment>#Format[Plural]</comment>
+  </data>
+  <data name="ItemsCount_None" xml:space="preserve">
+    <value>Prázdné</value>
+  </data>
+  <data name="RestoreView" xml:space="preserve">
+    <value>Obnovit pohlcující zobrazení</value>
+  </data>
+  <data name="MinimizeImmersiveView" xml:space="preserve">
+    <value>Minimalizovat pohlcující zobrazení</value>
+  </data>
+  <data name="Cast" xml:space="preserve">
+    <value>Vysílat</value>
+  </data>
+  <data name="StopCast" xml:space="preserve">
+    <value>Ukončit vysílaní</value>
+  </data>
+  <data name="CastingTo" xml:space="preserve">
+    <value>Vysílat do</value>
+  </data>
+  <data name="CastToDevice" xml:space="preserve">
+    <value>Vysílat do zařízení</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Zakázat</value>
+  </data>
+  <data name="Music" xml:space="preserve">
+    <value>Hudba</value>
+  </data>
+  <data name="ShuffleAndPlay" xml:space="preserve">
+    <value>Zamíchat a přehrávat</value>
+  </data>
+  <data name="UnknownArtist" xml:space="preserve">
+    <value>Neznámý interpret</value>
+  </data>
+  <data name="UnknownAlbum" xml:space="preserve">
+    <value>Neznámé album</value>
+  </data>
+  <data name="UnknownGenre" xml:space="preserve">
+    <value>Neznámý žánr</value>
+  </data>
+  <data name="AllGenres" xml:space="preserve">
+    <value>Všechny žánry</value>
+  </data>
+  <data name="AddFolder" xml:space="preserve">
+    <value>Přidat složku</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Vymazat</value>
+  </data>
+  <data name="Home" xml:space="preserve">
+    <value>Domovská stránka</value>
+  </data>
+  <data name="Multiselect" xml:space="preserve">
+    <value>Vybrat více položek</value>
+  </data>
+  <data name="NoMusicPanelHeader" xml:space="preserve">
+    <value>Nenašli jsme žádnou hudbu</value>
+  </data>
+  <data name="NoMusicPanelSubtext" xml:space="preserve">
+    <value>Vaše hudební knihovna neobsahuje žádný hudební obsah.</value>
+  </data>
+  <data name="OpenFiles" xml:space="preserve">
+    <value>Otevřít soubor(y)</value>
+  </data>
+  <data name="SearchBoxPlaceholderText" xml:space="preserve">
+    <value>Hledat</value>
+  </data>
+  <data name="SearchBoxToolTip" xml:space="preserve">
+    <value>Hledat videa, skladby, alba a další</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="WelcomePanelHeader" xml:space="preserve">
+    <value>Vítejte v Screenbox</value>
+  </data>
+  <data name="WelcomePanelSubtext" xml:space="preserve">
+    <value>Pojďme si přehrát pár vašich mediálních souborů, abychom to rozjeli.</value>
+  </data>
+  <data name="Properties" xml:space="preserve">
+    <value>Vlastnosti</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="OpenFileLocation" xml:space="preserve">
+    <value>Otevřít umístění souboru</value>
+  </data>
+  <data name="OpenInFileExplorer" xml:space="preserve">
+    <value>Otevřít v Průzkumníku souborů</value>
+  </data>
+  <data name="OpenWith" xml:space="preserve">
+    <value>Otevřít v</value>
+  </data>
+  <data name="PropertyAlbum" xml:space="preserve">
+    <value>Album</value>
+  </data>
+  <data name="PropertyAlbumArtist" xml:space="preserve">
+    <value>Interpret alba</value>
+  </data>
+  <data name="PropertyBitRate" xml:space="preserve">
+    <value>Datový tok</value>
+  </data>
+  <data name="PropertyContentType" xml:space="preserve">
+    <value>Typ obsahu</value>
+  </data>
+  <data name="PropertyContributingArtists" xml:space="preserve">
+    <value>Přispění umělci</value>
+  </data>
+  <data name="PropertyFileLocation" xml:space="preserve">
+    <value>Umístění souboru</value>
+  </data>
+  <data name="PropertyFileType" xml:space="preserve">
+    <value>Typ souboru</value>
+  </data>
+  <data name="PropertyGenre" xml:space="preserve">
+    <value>Žánr</value>
+  </data>
+  <data name="PropertyLastModified" xml:space="preserve">
+    <value>Naposledy změněno</value>
+  </data>
+  <data name="PropertyLength" xml:space="preserve">
+    <value>Délka</value>
+  </data>
+  <data name="PropertyProducers" xml:space="preserve">
+    <value>Producenti</value>
+  </data>
+  <data name="PropertyResolution" xml:space="preserve">
+    <value>Rozlišení</value>
+  </data>
+  <data name="PropertySize" xml:space="preserve">
+    <value>Velikost</value>
+  </data>
+  <data name="PropertySubtitle" xml:space="preserve">
+    <value>Titulky</value>
+  </data>
+  <data name="PropertyTitle" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="PropertyTrack" xml:space="preserve">
+    <value>Skladba</value>
+  </data>
+  <data name="PropertyWriters" xml:space="preserve">
+    <value>Autoři</value>
+  </data>
+  <data name="PropertyYear" xml:space="preserve">
+    <value>Rok</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Vlastní</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Síť</value>
+  </data>
+  <data name="NoNetworkDrivePanelHeader" xml:space="preserve">
+    <value>Není k dispozici žádné síťové zařízení</value>
+  </data>
+  <data name="NoNetworkDrivePanelSubtext" xml:space="preserve">
+    <value>Nemůžete najít svá média? Zkontrolujte, zda je vaše síťové zařízení spárováno v nastavení systému Windows.</value>
+  </data>
+  <data name="Recent" xml:space="preserve">
+    <value>Poslední</value>
+  </data>
+  <data name="VideoSettings" xml:space="preserve">
+    <value>Nastavení videa</value>
+  </data>
+  <data name="Open" xml:space="preserve">
+    <value>Otevřít</value>
+  </data>
+  <data name="LocationSpecified_One" xml:space="preserve">
+    <value>{0} vybrané umístění</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="LocationSpecified_Other" xml:space="preserve">
+    <value>{0} vybraná umístění</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="ShuffleMode_Variant0" xml:space="preserve">
+    <value>Zamíchat: Vypnuto</value>
+  </data>
+  <data name="ShuffleMode_Variant1" xml:space="preserve">
+    <value>Zamíchat: Zapnuto</value>
+  </data>
+  <data name="ResumePositionNotificationTitle" xml:space="preserve">
+    <value>Pokračovat tam, kde jste skončili</value>
+  </data>
+  <data name="GoToPosition" xml:space="preserve">
+    <value>Přejít na {0}</value>
+    <comment>#Format[String position]</comment>
+  </data>
+  <data name="Albums" xml:space="preserve">
+    <value>Alba</value>
+  </data>
+  <data name="Artists" xml:space="preserve">
+    <value>Interpreti</value>
+  </data>
+  <data name="Song" xml:space="preserve">
+    <value>Skladba</value>
+  </data>
+  <data name="Songs" xml:space="preserve">
+    <value>Skladby</value>
+  </data>
+  <data name="OpenFilesToolTip" xml:space="preserve">
+    <value>Procházet soubory k přehrávání</value>
+  </data>
+  <data name="OpenFilesSecondaryToolTip" xml:space="preserve">
+    <value>Další možnosti pro otevření médií</value>
+  </data>
+  <data name="AddFiles" xml:space="preserve">
+    <value>Přidat soubor(y)</value>
+  </data>
+  <data name="AddFilesToPlayQueueToolTip" xml:space="preserve">
+    <value>Procházet soubor(y) pro přidání do fronty přehrávání</value>
+  </data>
+  <data name="AddFilesToPlayQueueSecondaryToolTip" xml:space="preserve">
+    <value>Další možnosti pro přidání média do fronty přehrávání</value>
+  </data>
+  <data name="AddMusicFolderToolTip" xml:space="preserve">
+    <value>Přidat složku do vaší hudební knihovny</value>
+  </data>
+  <data name="AddUrl" xml:space="preserve">
+    <value>Přidat média z adresy URL</value>
+  </data>
+  <data name="AddVideoFolderToolTip" xml:space="preserve">
+    <value>Přidat složku do vaší video knihovny</value>
+  </data>
+  <data name="OpenFolder" xml:space="preserve">
+    <value>Otevřít složku</value>
+  </data>
+  <data name="OpenUrl" xml:space="preserve">
+    <value>Otevřít adresu URL</value>
+  </data>
+  <data name="SongsCount_None" xml:space="preserve">
+    <value>Prázdné</value>
+  </data>
+  <data name="SongsCount_One" xml:space="preserve">
+    <value>{0} skladba</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="SongsCount_Other" xml:space="preserve">
+    <value>{0} skladby</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="AlbumsCount_One" xml:space="preserve">
+    <value>{0} album</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="AlbumsCount_Other" xml:space="preserve">
+    <value>{0} alba</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="RunTime" xml:space="preserve">
+    <value>{0} čas spuštění</value>
+    <comment>#Format[String runtime]</comment>
+  </data>
+  <data name="AllVideos" xml:space="preserve">
+    <value>Všechna videa</value>
+  </data>
+  <data name="VideoFolders" xml:space="preserve">
+    <value>Složky videa</value>
+  </data>
+  <data name="SearchResultHeader" xml:space="preserve">
+    <value>Výsledky vyhledávání pro "{0}"</value>
+    <comment>#Format[String query]</comment>
+  </data>
+  <data name="SeeAll" xml:space="preserve">
+    <value>Zobrazit vše</value>
+  </data>
+  <data name="SearchResultArtistHeader" xml:space="preserve">
+    <value>Výsledky interpreta pro "{0}"</value>
+    <comment>#Format[String query]</comment>
+  </data>
+  <data name="SearchResultAlbumHeader" xml:space="preserve">
+    <value>Výsledky alba pro "{0}"</value>
+    <comment>#Format[String query]</comment>
+  </data>
+  <data name="SearchResultSongHeader" xml:space="preserve">
+    <value>Výsledky skladeb pro "{0}"</value>
+    <comment>#Format[String query]</comment>
+  </data>
+  <data name="SearchResultVideoHeader" xml:space="preserve">
+    <value>Výsledky videa pro "{0}"</value>
+    <comment>#Format[String query]</comment>
+  </data>
+  <data name="SearchResultPlaylistHeader" xml:space="preserve">
+    <value>Výsledky playlistu pro "{0}"</value>
+    <comment>#Format[String query]</comment>
+  </data>
+  <data name="AlbumsCount_None" xml:space="preserve">
+    <value>Žádné album</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="AccessDeniedMessage" xml:space="preserve">
+    <value>Přístup odepřen. Zkontrolujte prosím nastavení soukromí a ujistěte se, že má Screenbox dostatečná oprávnění.</value>
+  </data>
+  <data name="AccessDeniedMusicLibraryTitle" xml:space="preserve">
+    <value>Nelze získat přístup k hudební knihovně</value>
+  </data>
+  <data name="AccessDeniedPicturesLibraryTitle" xml:space="preserve">
+    <value>Nelze získat přístup k knihovně obrázků</value>
+  </data>
+  <data name="AccessDeniedVideosLibraryTitle" xml:space="preserve">
+    <value>Nelze získat přístup k knihovně videí</value>
+  </data>
+  <data name="NoVideosPanelHeader" xml:space="preserve">
+    <value>Nenašli jsme žádná videa</value>
+  </data>
+  <data name="NoVideosPanelSubtext" xml:space="preserve">
+    <value>Vaše videotéka neobsahuje žádný videoobsah.</value>
+  </data>
+  <data name="OpenPrivacySettingsButtonText" xml:space="preserve">
+    <value>Otevřít nastavení soukromí</value>
+  </data>
+  <data name="FailedToLoadMediaNotificationTitle" xml:space="preserve">
+    <value>Nelze načíst média</value>
+  </data>
+  <data name="AspectRatio" xml:space="preserve">
+    <value>Poměr stran</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Přizpůsobit</value>
+  </data>
+  <data name="Fill" xml:space="preserve">
+    <value>Vyplnit</value>
+  </data>
+  <data name="CustomAspectRatio" xml:space="preserve">
+    <value>Vlastní poměr stran</value>
+  </data>
+  <data name="CustomPlaybackSpeed" xml:space="preserve">
+    <value>Vlastní rychlost přehrávání</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Žádný</value>
+  </data>
+  <data name="ScaleStatus" xml:space="preserve">
+    <value>Měřítko: {0}</value>
+    <comment>#Format[String scale]</comment>
+  </data>
+  <data name="SubtitleStatus" xml:space="preserve">
+    <value>Titulky: {0}</value>
+    <comment>#Format[String name]</comment>
+  </data>
+  <data name="TrackIndex" xml:space="preserve">
+    <value>Stopa {0}</value>
+    <comment>#Format[Int index]</comment>
+  </data>
+  <data name="AddSubtitle" xml:space="preserve">
+    <value>Přidat titulky</value>
+  </data>
+  <data name="Audio" xml:space="preserve">
+    <value>Zvuk</value>
+  </data>
+  <data name="SettingsCategoryAbout" xml:space="preserve">
+    <value>O aplikaci</value>
+  </data>
+  <data name="SettingsCategoryGeneral" xml:space="preserve">
+    <value>Obecné</value>
+  </data>
+  <data name="SettingsCategoryLibraries" xml:space="preserve">
+    <value>Knihovny</value>
+  </data>
+  <data name="SettingsCategoryPlayer" xml:space="preserve">
+    <value>Přehrávač</value>
+  </data>
+  <data name="SettingsMusicLibraryLocationsHeader" xml:space="preserve">
+    <value>Umístění hudební knihovny</value>
+  </data>
+  <data name="SettingsShowRecentHeader" xml:space="preserve">
+    <value>Zobrazit nedávná média</value>
+  </data>
+  <data name="SettingsShowControlsHeader" xml:space="preserve">
+    <value>Zobrazit ovládací prvky při pozastavení</value>
+  </data>
+  <data name="SettingsVideoLibraryLocationsHeader" xml:space="preserve">
+    <value>Umístění video knihovny</value>
+  </data>
+  <data name="Subtitles" xml:space="preserve">
+    <value>Titulky</value>
+  </data>
+  <data name="SettingsShowRecentDescription" xml:space="preserve">
+    <value>Zobrazit nedávno přehrávaná média na domovské stránce</value>
+  </data>
+  <data name="SettingsClearRecentHeader" xml:space="preserve">
+    <value>Vymazat historii posledních médií</value>
+  </data>
+  <data name="SettingsAutoResizeHeader" xml:space="preserve">
+    <value>Automatická změna velikosti</value>
+  </data>
+  <data name="SettingsAutoResizeDescription" xml:space="preserve">
+    <value>Změňte velikost okna aplikace tak, aby co nejlépe odpovídala nativnímu rozlišení přehrávaného videa</value>
+  </data>
+  <data name="SettingsVolumeBoostHeader" xml:space="preserve">
+    <value>Zesílení hlasitosti</value>
+  </data>
+  <data name="SettingsVolumeBoostDescription" xml:space="preserve">
+    <value>Povolit maximální hlasitost nad 100%</value>
+  </data>
+  <data name="SettingsRewindDescription" xml:space="preserve">
+    <value>Čas, o který se přetočíte zpět při přetočení</value>
+  </data>
+  <data name="SettingsFastForwardDescription" xml:space="preserve">
+    <value>Čas, o který se posunete vpřed při rychlém přetáčení</value>
+  </data>
+  <data name="SettingsOnScreenControlsHeader" xml:space="preserve">
+    <value>Ovládací prvky na obrazovce</value>
+  </data>
+  <data name="SettingsOnScreenControlsDescription" xml:space="preserve">
+    <value>Vyberte, které prvky se mohou zobrazovat v ovládacích prvcích, a upravte chování automatického skrytí</value>
+  </data>
+  <data name="SettingsGesturesHeader" xml:space="preserve">
+    <value>Gesta</value>
+  </data>
+  <data name="SettingsGestureSeek" xml:space="preserve">
+    <value>Posuňte vodorovně pro hledání</value>
+  </data>
+  <data name="SettingsGestureVolume" xml:space="preserve">
+    <value>Posunutím svisle nastavíte hlasitost</value>
+  </data>
+  <data name="AppFriendlyName" xml:space="preserve">
+    <value>Screenbox Media Player</value>
+  </data>
+  <data name="HyperlinkSourceCode" xml:space="preserve">
+    <value>Zdrojový kód</value>
+  </data>
+  <data name="HyperlinkDiscord" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="HyperlinkSponsor" xml:space="preserve">
+    <value>Podpořte vývojáře</value>
+  </data>
+  <data name="Always" xml:space="preserve">
+    <value>Vždy</value>
+  </data>
+  <data name="Never" xml:space="preserve">
+    <value>Nikdy</value>
+  </data>
+  <data name="OnLaunch" xml:space="preserve">
+    <value>Při spuštění</value>
+  </data>
+  <data name="VersionText" xml:space="preserve">
+    <value>Verze {0}</value>
+    <comment>#Format[VERSION]</comment>
+  </data>
+  <data name="SubtitleAddedNotificationTitle" xml:space="preserve">
+    <value>Titulky přidány</value>
+  </data>
+  <data name="PlaylistCreatedNotificationTitle" xml:space="preserve">
+    <value>Playlist "{0}" vytvořen</value>
+    <comment>#Format[String name]</comment>
+  </data>
+  <data name="PlaylistDeletedNotificationTitle" xml:space="preserve">
+    <value>Playlist "{0}" odstraněn</value>
+    <comment>#Format[String name]</comment>
+  </data>
+  <data name="PlaylistRenamedNotificationTitle" xml:space="preserve">
+    <value>Playlist přejmenován na "{0}"</value>
+    <comment>#Format[String name]</comment>
+  </data>
+  <data name="CriticalError" xml:space="preserve">
+    <value>Kritická chyba</value>
+  </data>
+  <data name="CriticalErrorDirect3D11NotAvailable" xml:space="preserve">
+    <value>Není k dispozici žádný kompatibilní renderer. Ujistěte se prosím, že je na vašem zařízení nainstalován Direct3D 11.</value>
+  </data>
+  <data name="CriticalErrorMoreInformation" xml:space="preserve">
+    <value>Pro více informací o tomto problému a možných opravách navštivte</value>
+  </data>
+  <data name="FailedToOpenFilesNotificationTitle" xml:space="preserve">
+    <value>Nepodařilo se otevřít soubor(y)</value>
+  </data>
+  <data name="OpenUrlPlaceholder" xml:space="preserve">
+    <value>Zadejte adresu URL souboru nebo streamu</value>
+  </data>
+  <data name="OpenConnectedDevicesSettingsButtonText" xml:space="preserve">
+    <value>Otevřít nastavení připojených zařízení</value>
+  </data>
+  <data name="SetPlaybackOptions" xml:space="preserve">
+    <value>Nastavit možnosti přehrávání</value>
+  </data>
+  <data name="Set" xml:space="preserve">
+    <value>Nastavit</value>
+  </data>
+  <data name="SetAndPlay" xml:space="preserve">
+    <value>Nastavit a přehrávat</value>
+  </data>
+  <data name="SetPlaybackOptionsHelpTextLine1" xml:space="preserve">
+    <value>Nastavte parametry přehrávače VLC, které se vztahují na daný stream.</value>
+  </data>
+  <data name="SetPlaybackOptionsHelpTextLine2" xml:space="preserve">
+    <value>Některé možnosti mohou být nastaveny pouze globálně.</value>
+  </data>
+  <data name="VlcCommandLineHelpLink" xml:space="preserve">
+    <value>Nápověda k příkazovému řádku programu VLC</value>
+  </data>
+  <data name="VlcCommandLineHelpText" xml:space="preserve">
+    <value>Úplný seznam dostupných možností najdete v {0}.</value>
+    <comment>{0} = VLC command-line help</comment>
+  </data>
+  <data name="SettingsCategoryAdvanced" xml:space="preserve">
+    <value>Pokročilé</value>
+  </data>
+  <data name="SettingsCategoryPrivacy" xml:space="preserve">
+    <value>Soukromí</value>
+  </data>
+  <data name="SettingsAdvancedModeHeader" xml:space="preserve">
+    <value>Pokročilý režim</value>
+  </data>
+  <data name="SettingsAdvancedModeDescription" xml:space="preserve">
+    <value>Pokročilý režim vám umožňuje přizpůsobit chování programu LibVLC pomocí argumentů příkazového řádku</value>
+  </data>
+  <data name="SettingsGlobalArgumentsHeader" xml:space="preserve">
+    <value>Globální argumenty</value>
+  </data>
+  <data name="SettingsGlobalArgumentsDescription" xml:space="preserve">
+    <value>Argumenty příkazové řádky, které se vztahují na všechny přehrávání médií</value>
+  </data>
+  <data name="RemoveFolder" xml:space="preserve">
+    <value>Odstranit složku</value>
+  </data>
+  <data name="PendingChanges" xml:space="preserve">
+    <value>Připravené změny</value>
+  </data>
+  <data name="RelaunchForChangesMessage" xml:space="preserve">
+    <value>Aby se změny projevily, restartujte aplikaci</value>
+  </data>
+  <data name="FailedToInitializeNotificationTitle" xml:space="preserve">
+    <value>Nepodařilo se inicializovat</value>
+  </data>
+  <data name="RelatedLinks" xml:space="preserve">
+    <value>Užitečné odkazy</value>
+  </data>
+  <data name="PrivacyPolicy" xml:space="preserve">
+    <value>Ochrana osobních údajů</value>
+  </data>
+  <data name="License" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="ThirdPartyNotices" xml:space="preserve">
+    <value>Upozornění týkající se softwaru třetích stran</value>
+  </data>
+  <data name="HyperlinkTranslate" xml:space="preserve">
+    <value>Pomozte s překladem</value>
+  </data>
+  <data name="Options" xml:space="preserve">
+    <value>Nastavení</value>
+  </data>
+  <data name="TimingOffset" xml:space="preserve">
+    <value>Časový posun</value>
+  </data>
+  <data name="PropertyComposers" xml:space="preserve">
+    <value>Skladatelé</value>
+  </data>
+  <data name="FailedToAddFolderNotificationTitle" xml:space="preserve">
+    <value>Složku nebylo možné přidat</value>
+  </data>
+  <data name="OpenAlbum" xml:space="preserve">
+    <value>Otevřít album</value>
+  </data>
+  <data name="OpenArtist" xml:space="preserve">
+    <value>Otevřít interpreta</value>
+  </data>
+  <data name="RefreshLibraries" xml:space="preserve">
+    <value>Obnovit knihovny</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="SettingsUseIndexerHeader" xml:space="preserve">
+    <value>Použít indexaci pro skenování</value>
+  </data>
+  <data name="SettingsUseIndexerDescription" xml:space="preserve">
+    <value>Zrychlete prohledávání knihovny tím, že využijete systémový index, je-li k dispozici. Tuto funkci vypněte, pokud se vám nezobrazují všechna média z umístění ve vaší knihovně.</value>
+  </data>
+  <data name="ManageSystemIndexingLink" xml:space="preserve">
+    <value>Správa nastavení indexování systému</value>
+  </data>
+  <data name="SetArguments" xml:space="preserve">
+    <value>Nastavit argumenty</value>
+  </data>
+  <data name="SettingsSearchRemovableStorageHeader" xml:space="preserve">
+    <value>Hledat vyměnitelné úložiště</value>
+  </data>
+  <data name="SettingsSearchRemovableStorageDescription" xml:space="preserve">
+    <value>Přidejte do svých knihoven soubory z úložných zařízení, jako jsou USB flash disky</value>
+  </data>
+  <data name="ActiveArguments" xml:space="preserve">
+    <value>Aktivní argumenty</value>
+  </data>
+  <data name="SettingsUseMultipleInstancesHeader" xml:space="preserve">
+    <value>Povolit více instancí</value>
+  </data>
+  <data name="SettingsUseMultipleInstancesDescription" xml:space="preserve">
+    <value>Mediální soubory vždy otevírejte v nové instanci</value>
+  </data>
+  <data name="SortBy" xml:space="preserve">
+    <value>Seřadit podle</value>
+  </data>
+  <data name="SortByAutomationName" xml:space="preserve">
+    <value>Seřadit podle volby {0} vybráno</value>
+    <comment>#Format[String sortBy]</comment>
+  </data>
+  <data name="FilterByGenreAutomationName" xml:space="preserve">
+    <value>Filtrovat podle {0} vybraného žánru</value>
+    <comment>#Format[String genre]</comment>
+  </data>
+  <data name="Artist" xml:space="preserve">
+    <value>Umělec</value>
+  </data>
+  <data name="ReleasedYear" xml:space="preserve">
+    <value>Rok vydání</value>
+  </data>
+  <data name="SettingsAudioVisualHeader" xml:space="preserve">
+    <value>Audiovizuál</value>
+  </data>
+  <data name="GetLivelyApp" xml:space="preserve">
+    <value>Získat Lively tapetu</value>
+  </data>
+  <data name="GetLivelyVisuals" xml:space="preserve">
+    <value>Stáhnout vizuály na GitHubu</value>
+  </data>
+  <data name="VisualizerOptionsToolTip" xml:space="preserve">
+    <value>Nastavení zvuku</value>
+  </data>
+  <data name="Visuals" xml:space="preserve">
+    <value>Vizuály</value>
+  </data>
+  <data name="BrowseFiles" xml:space="preserve">
+    <value>Procházet soubory</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Výchozí</value>
+  </data>
+  <data name="SettingsAudioVisualDescription" xml:space="preserve">
+    <value>Vyberte si pozadí, které dodá přehrávání zvuku vizuální nádech v režimu imerzivního zobrazení</value>
+  </data>
+  <data name="PoweredByLivelyWallpaper" xml:space="preserve">
+    <value>Vytvořeno pomocí Lively Wallpaper</value>
+  </data>
+  <data name="SettingsImportVisualsHeader" xml:space="preserve">
+    <value>Importovat vizuály</value>
+  </data>
+  <data name="SettingsImportVisualsDescription" xml:space="preserve">
+    <value>Další vizuály najdete v aplikaci Lively Wallpaper nebo si je můžete stáhnout z GitHubu</value>
+  </data>
+  <data name="DateAdded" xml:space="preserve">
+    <value>Datum přidání</value>
+  </data>
+  <data name="Media" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="File" xml:space="preserve">
+    <value>Soubor</value>
+  </data>
+  <data name="MusicLibrary" xml:space="preserve">
+    <value>Hudba</value>
+  </data>
+  <data name="VideoLibrary" xml:space="preserve">
+    <value>Videa</value>
+  </data>
+  <data name="ShowAlbum" xml:space="preserve">
+    <value>Zobraz album</value>
+  </data>
+  <data name="ShowArtist" xml:space="preserve">
+    <value>Zobraz interpreta</value>
+  </data>
+  <data name="FailedToLoadVisualNotificationTitle" xml:space="preserve">
+    <value>Nepodařilo se načíst vizuální prvek</value>
+  </data>
+  <data name="SettingsEnqueueAllFilesInFolderDescription" xml:space="preserve">
+    <value>Při otevření jednoho souboru automaticky přidat všechny ostatní soubory ve složce do fronty přehrávání</value>
+  </data>
+  <data name="SettingsEnqueueAllFilesInFolderHeader" xml:space="preserve">
+    <value>Přidat všechny soubory do fronty</value>
+  </data>
+  <data name="SettingsThemeSelectionDescription" xml:space="preserve">
+    <value>Změnit barevné schéma aplikace</value>
+  </data>
+  <data name="SettingsThemeSelectionHeader" xml:space="preserve">
+    <value>Motiv aplikace</value>
+  </data>
+  <data name="SettingsCategoryPersonalization" xml:space="preserve">
+    <value>Přizpůsobení</value>
+  </data>
+  <data name="SettingsRestorePlaybackPositionHeader" xml:space="preserve">
+    <value>Vždy pokračovat v předchozí relaci</value>
+  </data>
+  <data name="SettingsRestorePlaybackPositionDescription" xml:space="preserve">
+    <value>Automaticky obnovit přehrávání médií z naposledy zastavené pozice při otevření souboru</value>
+  </data>
+  <data name="SettingsVideoUpscalingHeader" xml:space="preserve">
+    <value>Metoda zvýšení rozlišení videa</value>
+  </data>
+  <data name="SettingsVideoUpscalingDescription" xml:space="preserve">
+    <value>Zvětšení rozlišení pomocí technologie Super Resolution vyžaduje kompatibilní hardware a podporu ovladačů</value>
+  </data>
+  <data name="VideoUpscalingLinear" xml:space="preserve">
+    <value>Bilineární</value>
+  </data>
+  <data name="VideoUpscalingPoint" xml:space="preserve">
+    <value>Bod</value>
+  </data>
+  <data name="VideoUpscalingSuper" xml:space="preserve">
+    <value>Super rozlišení</value>
+  </data>
+  <data name="SettingsShowChaptersHeader" xml:space="preserve">
+    <value>Zobrazit název kapitoly, pokud je k dispozici</value>
+  </data>
+  <data name="SettingsOnScreenControlsHideDelayHeader" xml:space="preserve">
+    <value>Po uplynutí této doby zavřít ovládací prvky</value>
+  </data>
+  <data name="SecondsCount_One" xml:space="preserve">
+    <value>{0} sekunda</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="SecondsCount_Other" xml:space="preserve">
+    <value>{0} sekundy</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="SettingsLanguageSelectionHeader" xml:space="preserve">
+    <value>Jazyk aplikace</value>
+  </data>
+  <data name="SettingsLanguageSelectionDescription" xml:space="preserve">
+    <value>Změnit jazyk zobrazení aplikace</value>
+  </data>
+  <data name="LanguageSystemDefault" xml:space="preserve">
+    <value>Použít systémový jazyk</value>
+  </data>
+  <data name="SearchNoResults" xml:space="preserve">
+    <value>Žádné výsledky pro "{0}"</value>
+    <comment>#Format[String searchQuery]</comment>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="SettingsGestureTapHeader" xml:space="preserve">
+    <value>Klepnutí</value>
+  </data>
+  <data name="SettingsGestureSwipeUpHeader" xml:space="preserve">
+    <value>Přejet nahoru</value>
+  </data>
+  <data name="SettingsGestureSwipeDownHeader" xml:space="preserve">
+    <value>Přejet dolů</value>
+  </data>
+  <data name="SettingsGestureSwipeLeftHeader" xml:space="preserve">
+    <value>Přejet do leva</value>
+  </data>
+  <data name="SettingsGestureSwipeRightHeader" xml:space="preserve">
+    <value>Přejet doprava</value>
+  </data>
+  <data name="SettingsGesturePressAndHoldHeader" xml:space="preserve">
+    <value>Povolit zvýšení rychlosti přehrávání podržením tlačítka</value>
+  </data>
+  <data name="PlaybackActionKindNone" xml:space="preserve">
+    <value>Nic</value>
+  </data>
+  <data name="PlayPause" xml:space="preserve">
+    <value>Přehrát/Pozastavit</value>
+  </data>
+  <data name="Rewind" xml:space="preserve">
+    <value>Přetočit zpět</value>
+  </data>
+  <data name="FastForward" xml:space="preserve">
+    <value>Rychlý posun vpřed</value>
+  </data>
+  <data name="DecreaseVolume" xml:space="preserve">
+    <value>Snížit hlasitost</value>
+  </data>
+  <data name="IncreaseVolume" xml:space="preserve">
+    <value>Zvýšit hlasitost</value>
+  </data>
+  <data name="DecreaseRate" xml:space="preserve">
+    <value>Snížit rychlost</value>
+  </data>
+  <data name="IncreaseRate" xml:space="preserve">
+    <value>Zvýšit rychlost</value>
+  </data>
+  <data name="NextTrack" xml:space="preserve">
+    <value>Další skladba</value>
+  </data>
+  <data name="PreviousTrack" xml:space="preserve">
+    <value>Předchozí skladba</value>
+  </data>
+  <data name="NextChapter" xml:space="preserve">
+    <value>Další kapitola</value>
+  </data>
+  <data name="PreviousChapter" xml:space="preserve">
+    <value>Předchozí kapitola</value>
+  </data>
+  <data name="AddToPlaylist" xml:space="preserve">
+    <value>Přidat do seznamu skladeb</value>
+  </data>
+  <data name="CreateNewPlaylist" xml:space="preserve">
+    <value>Vytvořit nový seznam skladeb</value>
+  </data>
+  <data name="NewPlaylist" xml:space="preserve">
+    <value>Nový seznam skladeb</value>
+  </data>
+  <data name="ImportPlaylist" xml:space="preserve">
+    <value>Importovat seznam skladeb</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exportovat</value>
+  </data>
+  <data name="SelectedItem" xml:space="preserve">
+    <value>Vybraná položka</value>
+  </data>
+  <data name="SelectedItems" xml:space="preserve">
+    <value>Vybrané položky</value>
+  </data>
+  <data name="NoPlaylists" xml:space="preserve">
+    <value>Žádné seznamy stop</value>
+  </data>
+  <data name="Create" xml:space="preserve">
+    <value>Vytvořit</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="NewPlaylistDefaultName" xml:space="preserve">
+    <value>Nepojmenovaný seznam skladeb</value>
+  </data>
+  <data name="CreatePlaylistPlaceholder" xml:space="preserve">
+    <value>Zadejte název pro tento seznam skladeb</value>
+  </data>
+  <data name="Playlists" xml:space="preserve">
+    <value>Seznamy skladeb</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Odstranit</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Přejmenovat</value>
+  </data>
+  <data name="RenamePlaylistPlaceholder" xml:space="preserve">
+    <value>Zadejte název tohoto seznamu skladeb</value>
+  </data>
+  <data name="RenamePlaylist" xml:space="preserve">
+    <value>Přejmenovat seznam skladeb</value>
+  </data>
+  <data name="DeletePlaylist" xml:space="preserve">
+    <value>Odstranit seznam skladeb</value>
+  </data>
+  <data name="DeletePlaylistConfirmation" xml:space="preserve">
+    <value>Jste si jisti, že chcete odstranit playlist '{0}'? Tuto akci nelze vrátit zpět.</value>
+    <comment>#Format[String playlistName]</comment>
+  </data>
+  <data name="PlaylistsSelected_One" xml:space="preserve">
+    <value>{0} seznam skladeb vybrán</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="PlaylistsSelected_Other" xml:space="preserve">
+    <value>{0} seznamy skladeb vybrány</value>
+    <comment>#Format[Plural Int]</comment>
+  </data>
+  <data name="SettingsSavePlaybackPositionHeader" xml:space="preserve">
+    <value>Historie pozice přehrávání</value>
+  </data>
+  <data name="SettingsSavePlaybackPositionDescription" xml:space="preserve">
+    <value>Uložte mou historii pozice přehrávání na tomto zařízení pro povolení rychlého obnovení relace</value>
+  </data>
+  <data name="SettingsClearPlaybackPositionHeader" xml:space="preserve">
+    <value>Vymazat historii pozice přehrávání na tomto zařízení</value>
+  </data>
+  <data name="PlaylistItemsAddedNotificationTitle_One" xml:space="preserve">
+    <value>Do seznamu skladeb "{1}" byla přidána {0} položka</value>
+    <comment>#Format[Plural count, String name]</comment>
+  </data>
+  <data name="PlaylistItemsAddedNotificationTitle_Other" xml:space="preserve">
+    <value>Do seznamu skladeb "{1}" byly přidány {0} položky</value>
+    <comment>#Format[Plural count, String name]</comment>
+  </data>
+  <data name="NoPlaylistsPanelHeader" xml:space="preserve">
+    <value>Nemáte žádné seznamy skladeb</value>
+  </data>
+  <data name="NoPlaylistsPanelSubtext" xml:space="preserve">
+    <value>Vytvořte si první seznam skladeb pro organizaci svých oblíbených videí a hudby.</value>
+  </data>
+  <data name="NoPlaylistItems" xml:space="preserve">
+    <value>V tomto seznamu skladeb nejsou žádné položky.</value>
+  </data>
+  <data name="SettingsFrameCaptureLocationHeader" xml:space="preserve">
+    <value>Snímky se uloží do</value>
+  </data>
+  <data name="SettingsFrameCaptureLocationDescription" xml:space="preserve">
+    <value>Umístění snímků</value>
+  </data>
+  <data name="ChangeFolder" xml:space="preserve">
+    <value>Změnit složku</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Upravit</value>
+  </data>
+  <data name="AspectRatioStatusMessage" xml:space="preserve">
+    <value>Poměr stran: {0}</value>
+    <comment>#Format[String ratio]</comment>
+  </data>
+  <data name="AudioOptions" xml:space="preserve">
+    <value>Nastavení zvuku</value>
+  </data>
+  <data name="SubtitleOptions" xml:space="preserve">
+    <value>Nastavení titulků</value>
+  </data>
+  <data name="DecreaseValue" xml:space="preserve">
+    <value>Snížit {0}</value>
+    <comment>#Format[String value]</comment>
+  </data>
+  <data name="IncreaseValue" xml:space="preserve">
+    <value>Zvýšit {0}</value>
+    <comment>#Format[String value]</comment>
+  </data>
+  <data name="ElementThemeDefault" xml:space="preserve">
+    <value>Použít systémové nastavení</value>
+  </data>
+  <data name="Light" xml:space="preserve">
+    <value>Světlý</value>
+  </data>
+  <data name="Dark" xml:space="preserve">
+    <value>Tmavý</value>
+  </data>
+</root>
+

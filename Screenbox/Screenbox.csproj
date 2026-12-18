@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <UseUwp>true</UseUwp>
+    <Platforms>x86;x64;arm64</Platforms>
+    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <PublishAot>true</PublishAot>
+    <PublishProfile>win-$(Platform).pubxml</PublishProfile>
+    <DisableRuntimeMarshalling>true</DisableRuntimeMarshalling>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Disable generated Main for custom Main in Program.cs with multi-instancing support. -->
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+    <!-- Disable default PRI items to manually control which languages are included in the app package. -->
+    <EnableDefaultPriItems>false</EnableDefaultPriItems>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Packaging">
+    <GenerateTemporaryStoreCertificate>False</GenerateTemporaryStoreCertificate>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxPackageSigningEnabled>False</AppxPackageSigningEnabled>
+    <AppxPackageSigningTimestampDigestAlgorithm>SHA256</AppxPackageSigningTimestampDigestAlgorithm>
+    <GenerateTestArtifacts>False</GenerateTestArtifacts>
+    <AppxAutoIncrementPackageRevision>False</AppxAutoIncrementPackageRevision>
+    <GenerateAppxPackageOnBuild Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</GenerateAppxPackageOnBuild>
+    <AppxBundle>Always</AppxBundle>
+    <AppxBundlePlatforms>x86|x64|arm64</AppxBundlePlatforms>
+    <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
+    
+    <MicrosoftWindowsSdkBuildToolsMSIXPackageVersion>1.7.261119100</MicrosoftWindowsSdkBuildToolsMSIXPackageVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Use application languages for plural rules to avoid mismatches with the system display language. -->
+    <ReswPlusUseApplicationLanguages>true</ReswPlusUseApplicationLanguages>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Uwp.Animations" />
+    <PackageReference Include="CommunityToolkit.Uwp.Behaviors" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.Primitives" />
+    <PackageReference Include="CommunityToolkit.Uwp.Controls.SettingsControls" />
+    <PackageReference Include="CommunityToolkit.Uwp.Converters" />
+    <PackageReference Include="CommunityToolkit.Uwp.Extensions" />
+    <PackageReference Include="LibVLC.UWP" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
+    <PackageReference Include="Microsoft.UI.Xaml" />
+    <PackageReference Include="Microsoft.Windows.CsWinRT" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Uwp.Managed" />
+    <PackageReference Include="ReswPlus" />
+    <PackageReference Include="Sentry.Extensions.Logging" />
+  </ItemGroup>
+
+  <ItemGroup Label="Localization">
+    <PRIResource Include="**\*.resw" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+    <!-- Pending translations are explicitly removed. Remove the language below when a translation is complete. -->
+    <PRIResource Remove="Strings\af-ZA\*.resw" />
+    <PRIResource Remove="Strings\da-DK\*.resw" />
+    <PRIResource Remove="Strings\fa-IR\*.resw" />
+    <PRIResource Remove="Strings\no-NO\*.resw" />
+    <PRIResource Remove="Strings\sr-SP\*.resw" />
+    <PRIResource Remove="Strings\sv-SE\*.resw" />
+    <PRIResource Remove="Strings\ta-IN\*.resw" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Screenbox.Core\Screenbox.Core.csproj" />
+    <ProjectReference Include="..\Screenbox.Lively\Screenbox.Lively.csproj" />
+    <ProjectReference Include="..\Screenbox.UI\Screenbox.UI.csproj" />
+    <ProjectReference Include="..\Screenbox.VideoView\Screenbox.VideoView.csproj" />
+  </ItemGroup>
+
+</Project>
